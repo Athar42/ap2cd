@@ -1,28 +1,17 @@
-# AudioPlayer To CustomDiscs v1.2.5
+# AudioPlayer To CustomDiscs v1.3.0
 ### For Paper, Folia and Forks (Purpur, Leaf, ...)
-### 1.21.9 to 26.3
+### 26.4.1
 
 [![GitHub Total Downloads](https://img.shields.io/github/downloads/Athar42/ap2cd/total?style=plastic&label=GitHub%20Downloads&color=success "Click here to download the plugin")](https://modrinth.com/plugin/audioplayer-to-customdiscs) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [![Modrinth Downloads](https://img.shields.io/modrinth/dt/audioplayer-to-customdiscs?style=plastic&label=Modrinth%20Downloads&color=success "Click here to download the plugin")](https://modrinth.com/plugin/audioplayer-to-customdiscs) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [![AudioPlayer-to-CustomDiscs](https://img.shields.io/hangar/dt/AudioPlayer-to-CustomDiscs?link=https%3A%2F%2Fhangar.papermc.io%2FAtharDev%2FAudioPlayer-to-CustomDiscs&style=plastic&label=Hangar%20Downloads&color=success)](https://hangar.papermc.io/AtharDev/AudioPlayer-to-CustomDiscs)
 
 ---
 
-## ⚠️ Last multi-version release from 1.21.9 up to 26.3
+## ⚠️ Minimal server version support
 
-Due to an API change I didn't notice earlier, this release uses the new "format" needed for 26.4+.\
-The next release will drop the support for Minecraft versions prior to 26.4.
-
-**Goat Horns already converted with version 1.2.4 (or below) are not updated by this plugin.**\
-Before moving to 26.4+, run [CustomDiscs](https://modrinth.com/plugin/customdiscs-plugin) v6.0.5 on your 26.3 (or below) server to update them.\
-Note that you'll need to access the goat horns (player joining with them in their inventory, opening containers, picking them up or using them) to make them updated to the new format.
-
-## ⚠️ Dependency notice — PacketEvents required
-
-**Since version 1.1.5, [PacketEvents](https://modrinth.com/plugin/packetevents) (v2.12.1+) is required.**\
-ProtocolLib is no longer used — it can be safely removed if no other plugin needs it.
-
-## ⚠️ Java 25 required
-
-**Starting with version 1.2.0, this plugin requires at least Java 25 to run on your server.**
+**For all functions to work properly (mainly the newly added vanilla Jukebox playlists), use PaperMC 26.4.1 Build 89 at the bare minimum!**\
+As always, update to the latest release when available (even more when the server branch is in "Beta" stage).\
+The plugin may work with earlier versions of Minecraft, but no thorough testing has been done to check it (and we can't guarantee anything if you attempt to run it on unsupported servers).\
+So it's best to use the latest known working version listed in the "Version Support Matrix" at the end of this page!
 
 ---
 
@@ -42,8 +31,7 @@ Join our Discord for support: https://discord.gg/rJtBRmRFCr
 
 | Plugin | Required | Notes |
 |--------|----------|-------|
-| [PacketEvents](https://modrinth.com/plugin/packetevents) | ✅ Required | Since v1.1.5 — v2.12.1+ required |
-| [ProtocolLib](https://github.com/dmulloy2/ProtocolLib) | ⛔ Up to v1.1.4 only | No longer required as of v1.1.5 |
+| [PacketEvents](https://modrinth.com/plugin/packetevents) | ✅ Required | tested with v2.15.1 |
 
 ---
 
@@ -128,6 +116,7 @@ config-version: 1
 | **26.1, 26.1.1, 26.1.2**   | 1.2.0 - [1.2.5](https://modrinth.com/plugin/audioplayer-to-customdiscs/version/1.2.5)         | 1.2.0 - [1.2.5](https://modrinth.com/plugin/audioplayer-to-customdiscs/version/1.2.5)         |
 | **26.2**   | 1.2.1 - [1.2.5](https://modrinth.com/plugin/audioplayer-to-customdiscs/version/1.2.5)         | 1.2.1 - [1.2.5](https://modrinth.com/plugin/audioplayer-to-customdiscs/version/1.2.5)         |
 | **26.3**   | 1.2.4 - [1.2.5](https://modrinth.com/plugin/audioplayer-to-customdiscs/version/1.2.5)         | 1.2.4 - [1.2.5](https://modrinth.com/plugin/audioplayer-to-customdiscs/version/1.2.5)         |
+| **26.4, 26.4.1**   | [1.3.0](https://modrinth.com/plugin/audioplayer-to-customdiscs/version/1.3.0)         | [1.3.0](https://modrinth.com/plugin/audioplayer-to-customdiscs/version/1.3.0)         |
 
 ---
 
@@ -137,3 +126,5 @@ config-version: 1
   - While this plugin is marked as compatible with Paper's forks, no extensive tests have been made on them. Report any issues on our Discord !
 - Versions 1.1.0 to 1.1.4 required [ProtocolLib](https://github.com/dmulloy2/ProtocolLib). As of 1.1.5, it is no longer needed and is replaced by [PacketEvents](https://modrinth.com/plugin/packetevents).
 - This plugin is available on both [Modrinth](https://modrinth.com/plugin/audioplayer-to-customdiscs) and [Hangar](https://hangar.papermc.io/AtharDev/AudioPlayer-to-CustomDiscs).
+- Goat Horns converted with version 1.2.4 (or below) are not updated by this plugin. Run [CustomDiscs](https://modrinth.com/plugin/customdiscs-plugin) v6.0.5 on your 26.3 (or below) server before moving to 26.4+.
+- If you already moved to Minecraft 26.4+ before running [CustomDiscs](https://modrinth.com/plugin/customdiscs-plugin) v6.0.5 as stated above, the goat horn names will be lost. [CustomDiscs](https://modrinth.com/plugin/customdiscs-plugin) v6.1.0 will now repair them with default names. Refer to the plugin page for more information.

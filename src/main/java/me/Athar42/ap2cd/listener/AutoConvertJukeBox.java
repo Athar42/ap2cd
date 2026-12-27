@@ -76,7 +76,7 @@ public class AutoConvertJukeBox implements Listener {
         event.setItem(discItemStack);
     }
 
-    private void convertIfNeeded(ItemStack disc) {
+    void convertIfNeeded(ItemStack disc) {
 
         ItemMeta discMeta = disc.getItemMeta();
         if (discMeta.getPersistentDataContainer().getOrDefault(convertedKeyRetrieval, PersistentDataType.BOOLEAN, false)) {
@@ -190,7 +190,7 @@ public class AutoConvertJukeBox implements Listener {
         }
     }
 
-    private boolean isVanillaMusicDisc(ItemStack item) {
+    boolean isVanillaMusicDisc(ItemStack item) {
         return item.getType().toString().startsWith("MUSIC_DISC");
     }
 

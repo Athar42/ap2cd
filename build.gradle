@@ -29,10 +29,8 @@ processResources {
 
 dependencies {
     paperweight.paperDevBundle("${bukkit_version}")
-    shadow("dev.jorel:commandapi-paper-shade:${command_api_version}") {
-        transitive = false
-    }
-    compileOnly "com.github.retrooper:packetevents-spigot:2.12.1"
+    shadow "dev.jorel:commandapi-paper-shade:${command_api_version}"
+    compileOnly "com.github.retrooper:packetevents-spigot:${packetevents_version}"
 }
 
 repositories {
@@ -46,6 +44,10 @@ repositories {
 }
 
 paperweight.reobfArtifactConfiguration = io.papermc.paperweight.userdev.ReobfArtifactConfiguration.getMOJANG_PRODUCTION()
+
+jar {
+    enabled = false
+}
 
 shadowJar {
     configurations = [project.configurations.shadow]

@@ -2,6 +2,7 @@ package me.Athar42.ap2cd;
 
 import me.Athar42.ap2cd.command.AudioPlayer2CustomDiscsCommand;
 import me.Athar42.ap2cd.listener.AutoConvertJukeBox;
+import me.Athar42.ap2cd.listener.AutoConvertJukeBoxPlaylist;
 import me.Athar42.ap2cd.listener.AutoConvertHeadPlay;
 import me.Athar42.ap2cd.utils.AP2CDUtils;
 import me.Athar42.ap2cd.utils.TypeChecker;
@@ -134,6 +135,7 @@ public final class AudioPlayer2CustomDiscs extends JavaPlugin {
 
         if (automaticConvertMode) {
             getServer().getPluginManager().registerEvents(new AutoConvertJukeBox(), this);
+            getServer().getPluginManager().registerEvents(new AutoConvertJukeBoxPlaylist(), this);
             getServer().getPluginManager().registerEvents(new AutoConvertHeadPlay(), this);
 
             PacketEvents.getAPI().getEventManager().registerListeners(
