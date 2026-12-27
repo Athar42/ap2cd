@@ -2,10 +2,7 @@ package me.Athar42.ap2cd.command.SubCommands;
 
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.TooltipDisplay;
-import io.papermc.paper.registry.RegistryKey;
-import io.papermc.paper.registry.TypedKey;
 import io.papermc.paper.registry.keys.InstrumentKeys;
-import io.papermc.paper.registry.keys.SoundEventKeys;
 import me.Athar42.ap2cd.AudioPlayer2CustomDiscs;
 import me.Athar42.ap2cd.utils.AP2CDUtils;
 import me.Athar42.ap2cd.utils.TypeChecker;
@@ -13,6 +10,7 @@ import me.Athar42.ap2cd.utils.TypeChecker;
 import dev.jorel.commandapi.CommandAPICommand;
 import dev.jorel.commandapi.executors.CommandArguments;
 
+import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -124,12 +122,9 @@ public class Convert extends CommandAPICommand {
             return 0;
         }
 
-        Tag tagSoundRangeRetrieval = customDataRetrieval.copyTag().get("CustomSoundRange");
-        Float retrievedRangeValue = null;
+        Float retrievedRangeValue = AP2CDUtils.findSoundRange(tagCompoundRetrieval);
 
-        if (tagSoundRangeRetrieval instanceof FloatTag floatTag) {
-            retrievedRangeValue = floatTag.floatValue();
-        } else {
+        if (retrievedRangeValue == null) {
             if (isDebugEnabled()) player.sendMessage(Component.text("AP2CD-DEBUG-045 - This item has no 'CustomSoundRange' value."));
         }
 
@@ -212,12 +207,9 @@ public class Convert extends CommandAPICommand {
             return false;
         }
 
-        Tag tagSoundRangeRetrieval = customDataRetrieval.copyTag().get("CustomSoundRange");
-        Float retrievedRangeValue = null;
+        Float retrievedRangeValue = AP2CDUtils.findSoundRange(tagCompoundRetrieval);
 
-        if (tagSoundRangeRetrieval instanceof FloatTag floatTag) {
-            retrievedRangeValue = floatTag.floatValue();
-        } else {
+        if (retrievedRangeValue == null) {
             if (isDebugEnabled()) player.sendMessage(Component.text("AP2CD-DEBUG-053 - This item has no 'CustomSoundRange' value."));
         }
 
@@ -266,9 +258,7 @@ public class Convert extends CommandAPICommand {
             net.minecraft.world.item.ItemStack itemAsNMS = discItemActual.handle;
             if (itemAsNMS.has(DataComponents.CUSTOM_DATA)) {
                 CompoundTag tag = itemAsNMS.get(DataComponents.CUSTOM_DATA).copyTag();
-                tag.remove("CustomSound");
-                tag.remove("CustomSoundRange");
-                tag.remove("audioplayer");
+                AP2CDUtils.removeAudioPlayerData(tag);
                 if (tag.isEmpty()) {
                     itemAsNMS.remove(DataComponents.CUSTOM_DATA);
                 } else {
@@ -289,7 +279,7 @@ public class Convert extends CommandAPICommand {
                         .description(instrumentDescription)
                         .range(hornRange)
                         .duration(1.0f)
-                        .soundEvent(TypedKey.create(RegistryKey.SOUND_EVENT, SoundEventKeys.INTENTIONALLY_EMPTY))
+                        .soundEvent(sound -> sound.empty().location(Key.key("minecraft", "intentionally_empty")))
         );
         actualHornItem.setData(DataComponentTypes.INSTRUMENT, updatedInstrument);
 
@@ -311,9 +301,7 @@ public class Convert extends CommandAPICommand {
             net.minecraft.world.item.ItemStack itemAsNMS = hornItemActual.handle;
             if (itemAsNMS.has(DataComponents.CUSTOM_DATA)) {
                 CompoundTag tag = itemAsNMS.get(DataComponents.CUSTOM_DATA).copyTag();
-                tag.remove("CustomSound");
-                tag.remove("CustomSoundRange");
-                tag.remove("audioplayer");
+                AP2CDUtils.removeAudioPlayerData(tag);
                 if (tag.isEmpty()) {
                     itemAsNMS.remove(DataComponents.CUSTOM_DATA);
                 } else {
@@ -363,9 +351,7 @@ public class Convert extends CommandAPICommand {
             net.minecraft.world.item.ItemStack itemAsNMS = headItemActual.handle;
             if (itemAsNMS.has(DataComponents.CUSTOM_DATA)) {
                 CompoundTag tag = itemAsNMS.get(DataComponents.CUSTOM_DATA).copyTag();
-                tag.remove("CustomSound");
-                tag.remove("CustomSoundRange");
-                tag.remove("audioplayer");
+                AP2CDUtils.removeAudioPlayerData(tag);
                 if (tag.isEmpty()) {
                     itemAsNMS.remove(DataComponents.CUSTOM_DATA);
                 } else {

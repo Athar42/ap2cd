@@ -4,6 +4,7 @@ import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.TooltipDisplay;
 import me.Athar42.ap2cd.AudioPlayer2CustomDiscs;
 import me.Athar42.ap2cd.command.SubCommands.Convert;
+import me.Athar42.ap2cd.utils.AP2CDUtils;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -34,7 +35,7 @@ public class AutoConvertJukeBox implements Listener {
     private final Logger pluginLogger = plugin.getLogger();
     private final NamespacedKey convertedKeyRetrieval = new NamespacedKey(plugin, "converted");
 
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onPlayerInsert(PlayerInteractEvent event) {
 
         if (AudioPlayer2CustomDiscs.getReverseAutomaticConvertMode()) return;
@@ -54,7 +55,7 @@ public class AutoConvertJukeBox implements Listener {
         }
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onHopperMove(InventoryMoveItemEvent event) {
 
         if (AudioPlayer2CustomDiscs.getReverseAutomaticConvertMode()) return;
@@ -98,11 +99,10 @@ public class AutoConvertJukeBox implements Listener {
             return;
         }
 
-        Optional<Float> rangeRetrievalOptional = tagCompoundRetrieval.getFloat("CustomSoundRange");
-        Float rangeRetrieved = rangeRetrievalOptional.orElse(null);
+        Float rangeRetrieved = AP2CDUtils.findSoundRange(tagCompoundRetrieval);
 
         File audioFolder = new File(Bukkit.getWorldContainer(), "plugins/CustomDiscs/musicdata");
-        String filename = me.Athar42.ap2cd.utils.AP2CDUtils.findSoundFile(audioFolder, uuid);
+        String filename = AP2CDUtils.findSoundFile(audioFolder, uuid);
 
         if (filename == null) {
             if (isDebugEnabled()) pluginLogger.warning("AP2CD-DEBUG-034 - No file found for UUID " + uuid);
@@ -180,9 +180,7 @@ public class AutoConvertJukeBox implements Listener {
             net.minecraft.world.item.ItemStack itemAsNMS = discItemActual.handle;
             if (itemAsNMS.has(net.minecraft.core.component.DataComponents.CUSTOM_DATA)) {
                 CompoundTag tag = itemAsNMS.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA).copyTag();
-                tag.remove("CustomSound");
-                tag.remove("CustomSoundRange");
-                tag.remove("audioplayer");
+                AP2CDUtils.removeAudioPlayerData(tag);
                 if (tag.isEmpty()) {
                     itemAsNMS.remove(net.minecraft.core.component.DataComponents.CUSTOM_DATA);
                 } else {

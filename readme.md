@@ -1,10 +1,19 @@
-# AudioPlayer To CustomDiscs v1.2.4
+# AudioPlayer To CustomDiscs v1.2.5
 ### For Paper, Folia and Forks (Purpur, Leaf, ...)
-### 1.21.7 to 26.3
+### 1.21.9 to 26.3
 
 [![GitHub Total Downloads](https://img.shields.io/github/downloads/Athar42/ap2cd/total?style=plastic&label=GitHub%20Downloads&color=success "Click here to download the plugin")](https://modrinth.com/plugin/audioplayer-to-customdiscs) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [![Modrinth Downloads](https://img.shields.io/modrinth/dt/audioplayer-to-customdiscs?style=plastic&label=Modrinth%20Downloads&color=success "Click here to download the plugin")](https://modrinth.com/plugin/audioplayer-to-customdiscs) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [![AudioPlayer-to-CustomDiscs](https://img.shields.io/hangar/dt/AudioPlayer-to-CustomDiscs?link=https%3A%2F%2Fhangar.papermc.io%2FAtharDev%2FAudioPlayer-to-CustomDiscs&style=plastic&label=Hangar%20Downloads&color=success)](https://hangar.papermc.io/AtharDev/AudioPlayer-to-CustomDiscs)
 
 ---
+
+## ⚠️ Last multi-version release from 1.21.9 up to 26.3
+
+Due to an API change I didn't notice earlier, this release uses the new "format" needed for 26.4+.\
+The next release will drop the support for Minecraft versions prior to 26.4.
+
+**Goat Horns already converted with version 1.2.4 (or below) are not updated by this plugin.**\
+Before moving to 26.4+, run [CustomDiscs](https://modrinth.com/plugin/customdiscs-plugin) v6.0.5 on your 26.3 (or below) server to update them.\
+Note that you'll need to access the goat horns (player joining with them in their inventory, opening containers, picking them up or using them) to make them updated to the new format.
 
 ## ⚠️ Dependency notice — PacketEvents required
 
@@ -55,7 +64,7 @@ Enable it by setting `automaticConvert: true` in `config.yml`:
 
 - **Goat horns** — converted on first use attempt. A second attempt will play it.
 - **Custom discs** — converted when inserted by a player or any automated mechanism.
-- **Player heads** — converted instantly on placement. When already placed on a note block, one or two triggers may be needed before playback.
+- **Player heads** — converted instantly on placement. When already placed on a note block, they should play on the first trigger.
 
 ### Manual Mode
 
@@ -114,11 +123,11 @@ config-version: 1
 | Minecraft version          | Paper & Forks (Purpur, Leaf, ...)                                                     | Folia & Forks                                                                         |
 |----------------------------|---------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------|
 | **1.21.7-9, 1.21.8**       | 1.0.0 - [1.2.4](https://modrinth.com/plugin/audioplayer-to-customdiscs/version/1.2.4) | 1.0.0 - [1.2.4](https://modrinth.com/plugin/audioplayer-to-customdiscs/version/1.2.4) |
-| **1.21.9, 1.21.10**        | 1.0.0 - [1.2.4](https://modrinth.com/plugin/audioplayer-to-customdiscs/version/1.2.4) | 1.0.0 - [1.2.4](https://modrinth.com/plugin/audioplayer-to-customdiscs/version/1.2.4) |
-| **1.21.11**                | 1.1.1 - [1.2.4](https://modrinth.com/plugin/audioplayer-to-customdiscs/version/1.2.4) | 1.1.1 - [1.2.4](https://modrinth.com/plugin/audioplayer-to-customdiscs/version/1.2.4) |
-| **26.1, 26.1.1, 26.1.2**   | 1.2.0 - [1.2.4](https://modrinth.com/plugin/audioplayer-to-customdiscs/version/1.2.4)         | 1.2.0 - [1.2.4](https://modrinth.com/plugin/audioplayer-to-customdiscs/version/1.2.4)         |
-| **26.2**   | 1.2.1 - [1.2.4](https://modrinth.com/plugin/audioplayer-to-customdiscs/version/1.2.4)         | 1.2.1 - [1.2.4](https://modrinth.com/plugin/audioplayer-to-customdiscs/version/1.2.4)         |
-| **26.3**   | [1.2.4](https://modrinth.com/plugin/audioplayer-to-customdiscs/version/1.2.4)         | [1.2.4](https://modrinth.com/plugin/audioplayer-to-customdiscs/version/1.2.4)         |
+| **1.21.9, 1.21.10**        | 1.0.0 - [1.2.5](https://modrinth.com/plugin/audioplayer-to-customdiscs/version/1.2.5) | 1.0.0 - [1.2.5](https://modrinth.com/plugin/audioplayer-to-customdiscs/version/1.2.5) |
+| **1.21.11**                | 1.1.1 - [1.2.5](https://modrinth.com/plugin/audioplayer-to-customdiscs/version/1.2.5) | 1.1.1 - [1.2.5](https://modrinth.com/plugin/audioplayer-to-customdiscs/version/1.2.5) |
+| **26.1, 26.1.1, 26.1.2**   | 1.2.0 - [1.2.5](https://modrinth.com/plugin/audioplayer-to-customdiscs/version/1.2.5)         | 1.2.0 - [1.2.5](https://modrinth.com/plugin/audioplayer-to-customdiscs/version/1.2.5)         |
+| **26.2**   | 1.2.1 - [1.2.5](https://modrinth.com/plugin/audioplayer-to-customdiscs/version/1.2.5)         | 1.2.1 - [1.2.5](https://modrinth.com/plugin/audioplayer-to-customdiscs/version/1.2.5)         |
+| **26.3**   | 1.2.4 - [1.2.5](https://modrinth.com/plugin/audioplayer-to-customdiscs/version/1.2.5)         | 1.2.4 - [1.2.5](https://modrinth.com/plugin/audioplayer-to-customdiscs/version/1.2.5)         |
 
 ---
 

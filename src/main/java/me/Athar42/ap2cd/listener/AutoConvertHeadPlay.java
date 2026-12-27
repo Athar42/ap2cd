@@ -46,7 +46,7 @@ public class AutoConvertHeadPlay implements Listener {
     AudioPlayer2CustomDiscs plugin = AudioPlayer2CustomDiscs.getInstance();
     private final Logger pluginLogger = plugin.getLogger();
 
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @EventHandler(priority = EventPriority.HIGH)
     public void onNotePlay(NotePlayEvent event) throws IOException {
         if (AudioPlayer2CustomDiscs.getReverseAutomaticConvertMode()) return;
 
@@ -57,8 +57,6 @@ public class AutoConvertHeadPlay implements Listener {
         Block headBlock = noteBlock.getRelative(BlockFace.UP);
         if (!TypeChecker.isHead(headBlock.getType())) return;
 
-        Material headTypeMaterial = headBlock.getType();
-
         Skull headSkull = (Skull) headBlock.getState();
         PersistentDataContainer headPDCdata = headSkull.getPersistentDataContainer();
 
@@ -68,19 +66,6 @@ public class AutoConvertHeadPlay implements Listener {
             if (isDebugEnabled()) pluginLogger.info("AP2CD-DEBUG-008 - Head Block PDC already converted.");
             return;
         }
-
-        ItemStack skullItemStack = new ItemStack(headTypeMaterial);
-        SkullMeta skullMeta = (SkullMeta) skullItemStack.getItemMeta();
-        if (headSkull.getProfile() != null && headSkull.getProfile().name() != null && !headSkull.getProfile().name().isEmpty()) {
-            String playerName = headSkull.getProfile().name();
-            skullMeta.setOwningPlayer(Bukkit.getOfflinePlayer(playerName));
-        } else if (headSkull.getProfile() != null && headSkull.getProfile().uuid() != null) {
-            UUID playerUUID = headSkull.getProfile().uuid();
-            skullMeta.setOwningPlayer(Bukkit.getOfflinePlayer(playerUUID));
-        } else {
-            if (isDebugEnabled()) pluginLogger.info("AP2CD-DEBUG-009 - Skull profile is invalid or missing a name/UUID.");
-        }
-        skullItemStack.setItemMeta(skullMeta);
 
         if (isDebugEnabled()) debugPrintBlockEntityNBT(headBlock, pluginLogger);
         CompoundTag headTagCompound = getBlockEntityNBT(headBlock);
@@ -149,11 +134,8 @@ public class AutoConvertHeadPlay implements Listener {
             }
         }
 
-        Optional<Float> customSoundRangeTagOptional = headCustomData.getFloat("CustomSoundRange");
-
-        Float retrievedRangeValue = null;
-        if (customSoundRangeTagOptional.isPresent()) {
-            retrievedRangeValue = customSoundRangeTagOptional.get();
+        Float retrievedRangeValue = AP2CDUtils.findSoundRange(headCustomData);
+        if (retrievedRangeValue != null) {
             if (isDebugEnabled()) pluginLogger.info("AP2CD-DEBUG-018A - Found CustomSoundRange: " + retrievedRangeValue + ".");
         } else {
             if (isDebugEnabled()) pluginLogger.info("AP2CD-DEBUG-018B - This item has no 'CustomSoundRange' value.");
@@ -201,7 +183,7 @@ public class AutoConvertHeadPlay implements Listener {
         if (isDebugEnabled()) pluginLogger.info("AP2CD-DEBUG-020 - Item has been converted!");
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @EventHandler(priority = EventPriority.HIGH)
     public void onHeadPlace(BlockPlaceEvent event) {
         if (AudioPlayer2CustomDiscs.getReverseAutomaticConvertMode()) return;
 
@@ -286,13 +268,9 @@ public class AutoConvertHeadPlay implements Listener {
             return;
         }
 
-        Tag tagSoundRangeRetrieval = customDataRetrieval.copyTag().get("CustomSoundRange");
-        Float retrievedRangeValue;
+        Float retrievedRangeValue = AP2CDUtils.findSoundRange(tagCompoundRetrieval);
 
-        if (tagSoundRangeRetrieval instanceof FloatTag floatTag) {
-            retrievedRangeValue = floatTag.floatValue();
-        } else {
-            retrievedRangeValue = null;
+        if (retrievedRangeValue == null) {
             if (isDebugEnabled()) pluginLogger.info("AP2CD-DEBUG-027 - This item has no 'CustomSoundRange' value.");
         }
 
